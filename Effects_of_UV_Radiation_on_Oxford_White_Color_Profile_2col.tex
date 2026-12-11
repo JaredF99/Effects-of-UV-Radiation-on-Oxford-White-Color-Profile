@@ -1,0 +1,710 @@
+% !TEX program = pdflatex
+\documentclass[10pt,letterpaper,twocolumn]{article}
+
+% --------------------------------------------------------------------------
+% Engine & Typography Configuration (10pt NewTX / Times Serif + Microtype)
+% Compatible with pdflatex, xelatex, and lualatex
+% --------------------------------------------------------------------------
+\usepackage{iftex}
+\usepackage{amsmath}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp}
+  \usepackage{newtxtext,newtxmath}
+  \usepackage[protrusion=true,expansion=true]{microtype}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+  \usepackage[protrusion=true]{microtype}
+\fi
+
+% --------------------------------------------------------------------------
+% Page Layout & Margins (US Letter, Two-Column Scientific Journal)
+% --------------------------------------------------------------------------
+\usepackage[
+  letterpaper,
+  top=0.75in,
+  bottom=0.75in,
+  left=0.68in,
+  right=0.68in,
+  columnsep=0.25in,
+  headheight=20pt,
+  headsep=0.2in,
+  footskip=0.35in
+]{geometry}
+
+% --------------------------------------------------------------------------
+% Line Spacing & Paragraph Formatting (Scientific Journal)
+% --------------------------------------------------------------------------
+\usepackage{setspace}
+\setstretch{1.05}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt}
+
+% --------------------------------------------------------------------------
+% Colors, Figures, Tables, Lists, and Hyperlinks
+% --------------------------------------------------------------------------
+\usepackage[table]{xcolor}
+\definecolor{accentnavy}{HTML}{1B365D}
+\definecolor{rulegray}{HTML}{CBD5E1}
+\definecolor{nonsig}{HTML}{FADBD8}
+\definecolor{linkblue}{HTML}{0F4C81}
+
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{placeins}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{caption}
+\captionsetup{
+  labelfont={bf,color=accentnavy},
+  textfont=normalfont,
+  labelsep=period,
+  font={small,stretch=1.1},
+  skip=6pt
+}
+\captionsetup[figure]{
+  position=bottom,
+  justification=centering,
+  singlelinecheck=true
+}
+\captionsetup[table]{
+  position=top,
+  justification=centering,
+  singlelinecheck=true
+}
+
+\newcommand{\fignote}[1]{%
+  \par\vspace{3pt}%
+  {\footnotesize\setstretch{1.05}\parbox{\linewidth}{\noindent\textit{Note.} #1}\par}%
+}
+
+\usepackage{enumitem}
+\setlist[itemize]{
+  leftmargin=1.4em,
+  label=\textbullet,
+  topsep=3pt,
+  itemsep=1.5pt,
+  parsep=0pt
+}
+
+% --------------------------------------------------------------------------
+% Running Headers & Footers
+% --------------------------------------------------------------------------
+\usepackage{fancyhdr}
+
+\fancypagestyle{frontmatter}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\textcolor{black!70}{\thepage}}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\fancypagestyle{mainmatter}{%
+  \fancyhf{}
+  \fancyhead[L]{\small\itshape\textcolor{black!70}{Effects of Ultraviolet Radiation on Oxford White Color Profile}}
+  \fancyhead[R]{\small\textcolor{black!75}{\thepage}}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+}
+
+% --------------------------------------------------------------------------
+% Numbered Section Headings (Compact Journal Style)
+% --------------------------------------------------------------------------
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{0.10\textheight}
+
+\setcounter{secnumdepth}{3}
+
+\titleformat{\section}
+  {\normalfont\normalsize\bfseries\color{accentnavy}}
+  {\thesection.}{0.5em}{}[\nopagebreak\vspace{1.5pt}{\color{rulegray}\titlerule[0.5pt]}\nopagebreak]
+\titlespacing*{\section}{0pt}{12pt plus 3pt minus 2pt}{5pt plus 1pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{accentnavy!90!black}}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\small\bfseries\itshape\color{black!85}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{7pt plus 2pt minus 1pt}{2pt plus 1pt}
+
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[
+  colorlinks=true,
+  linkcolor=accentnavy,
+  citecolor=accentnavy,
+  urlcolor=linkblue,
+  pdfusetitle
+]{hyperref}
+\urlstyle{same}
+
+% Helper environment for hanging-indent references
+\newenvironment{apareferences}{%
+  \par\begingroup
+  \footnotesize\setstretch{1.05}\raggedright%
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{3.5pt plus 1pt}%
+  \everypar{\hangindent=1.4em\hangafter=1}%
+}{%
+  \par\endgroup
+}
+
+\title{Effects of Ultraviolet Radiation on Oxford White Color Profile}
+\author{Jared W. Fleischer}
+\date{November 12, 2026}
+
+\begin{document}
+
+% ==========================================================================
+% JOURNAL HEADER: FULL-WIDTH TITLE, AUTHOR, ABSTRACT & KEYWORDS
+% ==========================================================================
+\pagestyle{mainmatter}
+\pagenumbering{arabic}
+
+\twocolumn[
+  \begin{@twocolumnfalse}
+    \vspace*{-0.2in}
+    \noindent{\footnotesize\bfseries\scshape\textcolor{accentnavy}{Senior Thesis Research Article \hfill November 12, 2021}}\par
+    \vspace{4pt}
+    \noindent{\color{accentnavy}\rule{\textwidth}{1.2pt}}\par
+    \vspace{10pt}
+
+    \begin{center}
+      {\Large\bfseries\color{accentnavy} Effects of Ultraviolet Radiation on Oxford White Color Profile\par}
+      \vspace{8pt}
+      {\normalsize\bfseries Jared W. Fleischer\par}
+      \vspace{3pt}
+      {\small\itshape Kettering University Department of Chemical Engineering $\cdot$ BASF\par}
+    \end{center}
+
+    \vspace{8pt}
+    \noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}\par
+    \vspace{6pt}
+
+    \noindent{\small\textbf{\textcolor{accentnavy}{Abstract.}} This study investigates the fluctuation in color profile of Ford's Oxford White automotive coating between the time of cure and sale, focusing on the effects of ultraviolet (UV) radiation. Test panels were exposed to various light sources (LED, full-spectrum, UVA, UVB, and sunlight) over 12- to 30-hour periods. Colorimetric deviations (\textit{dL*}, \textit{da*}, \textit{db*}, and \textit{dE*}) were measured using a multiangle spectrophotometer, while irradiance was recorded using digital radiometers. Data analysis involved calculating the cumulative UV dosage (J/cm\textsuperscript{2}) through numerical integration, performing non-linear regressions, and evaluating statistical significance utilizing two-tailed T-tests. Results indicate that exposure to light significantly alters the coating's color profile by decreasing \textit{db*} (reducing yellowing) and increasing \textit{da*} (increasing redness) nonlinearly, with \textit{dL*} remaining unaffected. The nonlinear relationship aligns with proposed photochemical reactions deconjugating chromophores in the clear coat layer that were formed during high-temperature thermal curing. This photobleaching effect initially decreases the total color difference (\textit{dE*}) from the factory standard, with the most rapid reduction occurring within the first 20 J/cm\textsuperscript{2} of irradiation, but has the potential to increase at greater levels of irradiation. Yellowing and bleaching correlated to base coat thickness, supporting the notion that the base coat layer provides necessary reactants, while the clear coat layer had no such correlation, indicating that the photochemical reaction is initially a surface-localized phenomenon. To combat color measurement discrepancies in industrial settings, it is recommended that further research determine what starting parameters cause coatings to remain out of compliance and explore the viability of visible light baths.\par}
+
+    \vspace{5pt}
+    \noindent{\footnotesize\textbf{\textit{Keywords:}} ultraviolet radiation, UV radiation, automotive coatings, clear coat, base coat, color profile, colorimetric deviation, photobleaching, Oxford White, chromophore, spectrophotometry\par}
+
+    \vspace{6pt}
+    \noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}\par
+    \vspace{12pt}
+  \end{@twocolumnfalse}
+]
+\thispagestyle{frontmatter}
+
+% ==========================================================================
+% 1. INTRODUCTION
+% ==========================================================================
+\section{Introduction}
+
+In the automotive industry, achieving and maintaining precise color compliance is a critical component to quality control, with manufacturers demanding warranties for coatings marketed as durable (van der Ven et al., 2003; Wypych, 2020). It is therefore understandable why coatings producers find it important to consistently collect data on their finished coating's color profile. A persistent issue encountered by coatings analysts is the fluctuation in color data readings for Ford's Oxford White basecoat, formulated and sold by BASF, between the time of cure (when most color data is gathered) and time of sale.
+
+\subsection{Explaining the Color Profile Fluctuation}
+
+Typical modern OEM automotive coatings are multi-layered polymer systems consisting of electrocoat, primer, pigmented base coat, and translucent clear coat (Liszewski et al., 2010). Spectrophotometers, such as the BYK-mac i, can be used to measure objective qualities of the visible layers, meaning the base coat and clear coat, within a finished coating at various angles to produce colorimetric deviations relative to a factory standard (BYK Instruments). For base coats that lack inorganic fillers like aluminum flake, such as Oxford White, the color profile can be said to be described by the following deviation measurements/calculations (Hiller, 2019; Robertson, 1977):
+\begin{itemize}
+  \item $\Delta L^*$ or \textit{dL*}, where positive values are lighter and negative values are darker than the standard;
+  \item $\Delta a^*$ or \textit{da*}, where positive values are redder and negative values are greener than the standard;
+  \item $\Delta b^*$ or \textit{db*}, where positive values are yellower and negative values are bluer than the standard;
+  \item $\Delta E^*$ or \textit{dE*}, a Root Sum Squared (RSS) value of the individual deviations, calculated as
+  % Note: Corrected multiplication (*) in original .docx to addition (+) for the RSS formula.
+  \begin{equation}\label{eq:rss}
+    \Delta E^* = \sqrt{\Delta L^{*2} + \Delta a^{*2} + \Delta b^{*2}}\,,
+  \end{equation}
+  where values greater than zero represent the total color difference from the standard.
+\end{itemize}
+\noindent Having an objective metric for color profile is essential, as it allows for the analysis of how color profile changes due to independent variables.
+
+In the case of Oxford White, there is an initial yellowing by the time of cure, and a subsequent bleaching by the time of sale. In order to fully understand what causes these measurable changes in color profile, both visible layers, the base coat and clear coat, must be addressed.
+
+\subsubsection{Base Coat Mechanisms}
+
+Base coats have the responsibility of providing coating systems with colors and effects. White base coats heavily rely on titanium dioxide (titanium white) for opacity and reflectance (Smith, 2012). However, titanium white is inherently photocatalytic; under UV exposure (specifically, $\lambda < 387$-nm), it generates electron-hole pairs (Hirakawa \& Nosaka, 2002), following
+\begin{equation}\label{eq:tio2_exciton}
+  \mathrm{TiO}_2 + h\nu \rightarrow e^-(\mathrm{TiO}_2) + h^+(\mathrm{TiO}_2)\,.
+\end{equation}
+\noindent The charge carriers can react with oxygen to produce superoxide radicals, following
+\begin{equation}\label{eq:superoxide}
+  \mathrm{O}_2 + e^- \rightarrow \mathrm{O}_2{\cdot}^-\,,
+\end{equation}
+\noindent and with moisture to produce hydroxyl radicals (Hirakawa \& Nosaka, 2002), following
+\begin{equation}\label{eq:peroxide_form}
+  2\mathrm{O}_2{\cdot}^- + 2\mathrm{H}^+ \rightarrow \mathrm{H}_2\mathrm{O}_2 + \mathrm{O}_2
+\end{equation}
+\noindent and
+\begin{equation}\label{eq:hydroxyl}
+  \mathrm{H}_2\mathrm{O}_2 + e^- \rightarrow {\cdot}\mathrm{OH} + \mathrm{OH}{\cdot}^-\,.
+\end{equation}
+\noindent These radical species can degrade the polymer matrix, damaging the base coat layer's integrity (Wang et al., 2010). However, due to the presence of a protective clear coat layer, the irradiation required for \eqref{eq:tio2_exciton} should only occur minimally or upon catastrophic failure of the clear coat, making base coat photocatalysis an unlikely explanation for fluctuations in the color profile between the time of cure and time of sale.
+
+Another consideration for color changes in the base coat is thermal oxidation during the baking process. While thermal oxidation can certainly occur in the base coat, any oxidative yellowing should be partially hidden by the base coat's pigments (Campbell et al., 2017). The presence of a protective clear coat also leaves no feasible mechanism for continued changes in the base coat post-cure, as thermal oxidation should only occur while baking and the clear coat layer should insulate the base coat from other harmful weathering effects. This means thermal oxidation of the base coat is unlikely to be an explanation for the witnessed color changes.
+
+Although the problematic color changes may not directly occur in the base coat, the base coat can still serve as a source of reactants present in clear coat mechanisms through diffusion (Campbell et al., 2017). This component migration is especially pronounced in wet-on-wet systems (Adamsons, 2002), such as the one used in Ford's truck paint process. Notably, the base coat can serve as a source of amine, which diffuses through the clear coat layer to evaporate when curing (Campbell et al., 2017), and oxidants, such as peroxides and hydroperoxides. The formation of these oxidants can be understood as the auto-oxidation of polymers (Smith et al., 2018). The initiation for the auto-oxidation mechanism follows
+\begin{equation}\label{eq:autoox_init}
+  RH + \Delta \rightarrow R{\cdot} + H{\cdot}\,,
+\end{equation}
+\noindent where hydrogen atoms are thermally cleaved from a polymer R-group (Smith et al., 2018). The radical species from \eqref{eq:autoox_init} can propagate through oxygen capture to create a peroxyl radical (Smith et al., 2018), following
+\begin{equation}\label{eq:autoox_prop1}
+  R{\cdot} + \mathrm{O}_2 \rightarrow ROO{\cdot}\,.
+\end{equation}
+\noindent Peroxyl radicals can continue propagation with neighboring polymers to form hyperoxide and more polymer radicals (Smith et al., 2018), following
+\begin{equation}\label{eq:autoox_prop2}
+  ROO{\cdot} + RH \rightarrow ROOH + R{\cdot}\,.
+\end{equation}
+\noindent The radical products from \eqref{eq:autoox_init}, \eqref{eq:autoox_prop1}, and \eqref{eq:autoox_prop2} can all undergo radical recombination to form peroxides (Smith et al., 2018), following
+\begin{equation}\label{eq:autoox_term1}
+  ROO{\cdot} + R{\cdot} \rightarrow ROOR
+\end{equation}
+\noindent and
+\begin{equation}\label{eq:autoox_term2}
+  ROO{\cdot} + ROO{\cdot} \rightarrow ROOR + \mathrm{O}_2\,.
+\end{equation}
+
+\subsubsection{Clear Coat Mechanisms}
+
+The purpose of a clear coat layer is to protect the base coat beneath it from weathering effects that would alter the finished coating's appearance (Bentley, 2001). Polyurethane (PU) clear coats are known to experience color changes, loss of surface gloss, deterioration of mechanical properties, and cracking due to chain scission when exposed to UV radiation (Chin, 2007), which is present in sunlight. Due to the need for modern coatings to resist weathering effects, they contain Ultraviolet-Absorbers (UVAs) and Hindered Amine Light Stabilizers (HALS). UVAs dissipate incident light into thermal energy through the intermolecular transfer of protons (Shrivastava, 2018; Posp\'{\i}\v{s}il \& Ne\v{s}purek, 2000), and are considered effective in preventing colorant fading of coatings as well as the yellowing of resins (Nikafshar et al., 2017; Singh et al., 2001). HALS, on the other hand, work to prevent oxidative degradation by handling radicals through the Denisov cycle (Hodgson \& Coote, 2010), as seen in Figure~\ref{fig:denisov}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{fig01_denisov_cycle.png}
+  \caption{Simplified Denisov Cycle Mechanism for HALS}
+  \label{fig:denisov}
+  \fignote{HALS are first oxidized to form nitroxide radicals, which react with radical alkyl products of polymer degradation. This non-radical product can further react with alkylperoxy radicals, another product of polymer photooxidation, to regenerate nitroxide radicals. Adapted from Hodgson \& Coote, 2010.}
+\end{figure}
+
+One well-known yellowing mechanism for PU clear coats is the photo-Fries rearrangement, where UV light cleaves a carbonate linkage, allowing for the formation of chromophores (Irusta \& Fernandez-Berridi, 1999). However, the use of aliphatic isocyanates and presence of UVAs means this reaction is not responsible for the problematic color change (Irusta \& Fernandez-Berridi, 1999; Singh et al., 2001). Additionally, the photo-Fries rearrangement would cause further yellowing upon irradiation, whereas Oxford White coatings experience a bleaching effect.
+
+Despite the presence of antioxidants, the temperatures of the curing ovens, reaching as high as 150\textdegree C, can cause thermal oxidation in the clear coat (Campbell et al., 2017; Wypych, 2020). This thermal oxidation can be exacerbated by elevated temperatures or extended baking times, which are commonplace in manufacturing environments. To fully address color change due to thermal oxidation, two mechanistic categories must be considered: carbonyl formation and nitrone formation. Both mechanisms rely on heat to fulfill activation energies and amine from the base coat layer (or potentially HALS within the clear coat) to generate a chromophore that can react with UV light. The UVA presence in the clear coat may protect the base coat pigments from UV radiation effectively, but because the visible chromophores are formed within the same layer that houses the bulk of the UVAs, it would logically follow that they do not benefit from the same level of protection, especially near the coating surface. This aligns with current literature, in which Smith et al. (2001) determined UVAs are depleted ``from the surface inward'' (p.~93).
+
+\textbf{Carbonyl formation} has been known to occur in amine-containing epoxies. It involves weak points in the polymer structure where $\alpha$ carbons of oxygen atoms with neighboring ether groups serve as reactive sites for oxidation and disproportionation (Krauklis \& Echtermeyer, 2018), demonstrated in Figure~\ref{fig:carbonyl}. These carbonyl-based chromophores are a known source of yellowing in coatings due to their increased structural conjugation (Rosu et al., 2009). Subsequent photolysis of a carbonyl-based chromophore following a Norrish Type I reaction, seen in Figure~\ref{fig:norrish}, would shift absorbance back to the colorless, deconjugated, state they began in, resulting in a photobleaching effect (Campbell et al., 2017; Wypych, 2020).
+
+\begin{figure*}[!tbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{fig02_carbonyl_formation.png}
+  \caption{Simplified Mechanism for Carbonyl Formation Using Reactive Sites on Polyoxypropylene and i-Propanol Moieties}
+  \label{fig:carbonyl}
+  \fignote{Carbons in $\alpha$ position to oxygen atoms with neighboring ether groups are first oxidized to form radicals, then combine with other radical copies to form carbonyls. Adapted from Krauklis \& Echtermeyer, 2018.}
+\end{figure*}
+
+\begin{figure*}[!tbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{fig03_norrish_type1.png}
+  \caption{Simplified Norrish Type I Reaction for a Proposed Carbonyl in Figure~\ref{fig:carbonyl}}
+  \label{fig:norrish}
+  \fignote{This reduces conjugation of the larger chromophore structure and releases carbon monoxide.}
+\end{figure*}
+
+\textbf{Nitrone formation} involves a secondary or tertiary amine undergoing multiple oxidation steps, shown in Figure~\ref{fig:nitrone_pathways}. Among the testing of Campbell et al. (2017), the amines that exhibit high degrees of yellowing happen to be tertiary. This might be explained by the pathway for nitrone formation being completely ionic, not having to rely on radicals which may be sparse due to their high reactivity. Nitrone-based chromophores fluoresce and exhibit strong absorbance around 380 nm that extends well into the blue-violet range, resulting in visible yellowing of the coating (Campbell et al., 2017). When exposed to UV radiation, nitrone-based chromophores have been shown to experience a photobleaching effect, massively lowering absorption in visible ranges (Campbell et al., 2017). The photobleaching effect can be explained by the photocyclization of nitrone to produce oxaziridine (Campbell et al., 2017), as seen in Figure~\ref{fig:oxaziridine}.
+
+\begin{figure*}[!tbp]
+  \centering
+  \includegraphics[width=0.82\textwidth]{fig04_nitrone_pathways.png}
+  \caption{Simplified Reaction Pathways for Secondary and Tertiary Amines to Form Nitrones}
+  \label{fig:nitrone_pathways}
+  \fignote{In (A), a secondary amine reacts with hydroperoxyl to form amine oxide, which is further oxidized by peroxide radicals (or other species that can abstract hydrogen) to form nitrone. In (B), a tertiary amine reacts with peroxide to form amine oxide, which then undergoes a cope-like elimination and fragmentation to form hydroxylamine. The hydroxylamine intermediate can be oxidized by an amine oxide to form nitrone. Adapted from Campbell et al., 2017.}
+\end{figure*}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.85\columnwidth]{fig05_nitrone_photocyclization.png}
+  \caption{Photocyclicization of Nitrones to Form Oxaziridines}
+  \label{fig:oxaziridine}
+  \fignote{Adapted from Campbell et al., 2017.}
+\end{figure}
+
+% ==========================================================================
+% 2. METHOD
+% ==========================================================================
+\section{Method}
+
+All testing performed was initially planned to be a preliminary experiment to determine how best to conduct future studies on Oxford White's color profile changes. Because of this, the testing duration and sample quantity were limited, especially for outdoor testing, which was specifically cut short due to external time constraints.
+
+\subsection{Materials}
+
+For outdoor testing, two ACT CRS 04X12X032 test panels coated in Ford's production Oxford White coating were selected.
+
+For indoor testing, 12 electrocoated ACT CRS 04X12X032 test panels were gathered and designated for coating application, which required Scotch masking tape and four Pony 2-inch steel spring clamps. To provide light sources of varying radiant exitance, the following were selected:
+\begin{itemize}
+  \item One ZHMA 100 watt, UVA (0\% UVB) LED blacklight.
+  \item Three OTO 75 watt, full-spectrum (3\% UVB) sun lamps (to be used alone and in a pair).
+  \item One Repti-Zoo 26 watt, UVB (10\% UVB) light bulb.
+\end{itemize}
+\noindent In theory, the power differences between these light sources should be irrelevant when measuring changes based on irradiance, which can be verified by comparing results between the single and dual full-spectrum groups. Additionally, the different levels of UVB should allow for analysis regarding the impact of UVB:UVA, assuming that the visible light and heat produced by the light sources have no effect. While it would be preferable to perform the test with light isolated to specific wavelengths, monetary constraints made this infeasible. To house the bulbs chosen for full-spectrum and UVB lighting, four OMAYKEY lamp fixtures were utilized. To prevent light contamination between indoor samples during irradiation, a fully enclosed steel cabinet was chosen. To ensure that each finished panel could be placed perpendicularly to their respective light sources, 28 4.5-inch triangular stands were fashioned from scrap aluminum test panels, measured using a ruler. For the sake of consistent color data readings, a Sharpie permanent marker was used to outline spectrophotometer placement. A phone timer was used to measure duration of exposure to respective light sources.
+
+\subsection{Procedure}
+
+In all steps of the procedure: layer thicknesses were measured using an Elcometer 415 Model B industrial paint \& powder thickness gauge, part number A415FNFBI, calibrated using a certified foil set, part number T99022255-3C from Elcometer; colorimetric data was gathered using a BYK-mac i 23 mm multiangle spectrophotometer; UV irradiances below 2-mW/cm\textsuperscript{2} were measured using a Solarmeter Model 5.7 UVA+B digital radiometer and a Solarmeter Model 4.2 UVA digital radiometer, while irradiances of 2-mW/cm\textsuperscript{2} or greater were measured using a Solarmeter Model 5.0 UVA+B digital radiometer and a Solarmeter Model 4.0 UVA digital radiometer. The Solarmeter models labeled UVA+B are capable of measuring wavelengths between 320-nm and 400-nm, while those labeled UVA are capable of measuring wavelengths between 280-nm and 400-nm.
+
+Due to the difference in method of irradiation between indoor and outdoor tests, the respective procedures vary greatly.
+
+\subsubsection{Indoor Testing}
+
+All electrocoated test panels were first prepared for coating application via a staircase tape method where three strips of Scotch masking tape were applied lengthwise to one edge with slight overlaps, allowing for clear layer transitions. Each tape strip included a pull tab for ease of removal. The test panels were clamped to the upper A-pillar of electrocoated truck bodies that were designated for Oxford White base coat paint, as depicted in Figure~\ref{fig:truck_panels}. Innermost tape strips were removed successively after the application of primer, base coat, and clear coat to expose bands of unique coating layer compositions, demonstrated in Figure~\ref{fig:panel_bands}. Test panels were baked in production ovens at the Truck Paint Facility portion of Ford's Michigan Assembly Plant in Wayne, MI, alongside their host trucks to replicate industrial curing conditions. Layer thicknesses (mm) were measured in three locations and averaged for each band, allowing for the thickness of individual coating layers to be calculated as
+\begin{align}
+  \textit{clear coat} &= CC_{\text{Measured}} - EC_{\text{Measured}}\,, \label{eq:cc_thick} \\
+  \textit{base coat}  &= BC_{\text{Measured}} - CC_{\text{Measured}}\,, \label{eq:bc_thick}
+\end{align}
+\noindent and
+\begin{equation}\label{eq:pr_thick}
+  \textit{primer} = PR_{\text{Measured}} - BC_{\text{Measured}}\,,
+\end{equation}
+\noindent where EC\textsubscript{Measured} is the thickness of the EC band, BC\textsubscript{Measured} is the thickness of the BC band, CC\textsubscript{Measured} is the thickness of the CC band, and PR\textsubscript{Measured} is the thickness of the PR band described in Figure~\ref{fig:panel_bands}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\columnwidth]{fig06_truck_test_panels.jpg}
+  \caption{Electrocoated Ford F-150 Truck Body/Hood and Attached Test Panels}
+  \label{fig:truck_panels}
+  \fignote{Test panels were depicted as having a metallic finish to differentiate from the A-pillar, but would be electrocoated in practice. Tape layers on the test panels were not included in the representation to prevent obscuration, but would start from the outermost edge (farthest from the A-pillar).}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{fig07_test_panel_bands.png}
+  \caption{Replication of Finished Test Panel}
+  \label{fig:panel_bands}
+  \fignote{Starting from the top band, the coating layers consist of: only electrocoat (EC); electrocoat and clear coat (CC); electrocoat, base coat, and clear coat (BC); electrocoat, primer, base coat, and clear coat (PR).}
+\end{figure}
+
+Initial color profile data was gathered for each panel at the approximate center, and the edges of the measuring area (where the spectrophotometer contacts the panel) was marked with a Sharpie permanent marker to ensure subsequent measurements were of the same location. Each panel was placed inside a steel cabinet to prevent accidental exposure. The panels were rested on two triangular stands so that test panels could lay horizontally and elevated to the height of the radiometer, allowing for accurate irradiance readings experienced by the panels. For the 12 indoor panels, the following environments were chosen:
+\begin{itemize}
+  \item Panels 1 and 2 were in darkness, referred to as the control group;
+  \item Panels 3 and 4 were exposed to indoor LEDs, referred to as the LED group;
+  \item Panels 5 and 6 were exposed to a singular OTO 75 watt, full-spectrum sun lamp, referred to as the full-spectrum (x1) group;
+  \item Panels 7 and 8 were exposed to two OTO 75 watt, full-spectrum sun lamps placed next to each other, referred to as the full-spectrum (x2) group;
+  \item Panels 9 and 10 were exposed to a Repti-Zoo 26 watt, UVB light, referred to as the UVB group;
+  \item Panels 11 and 12 were exposed to a ZHMA 100 watt, UVA blacklight, referred to as the UVA group.
+\end{itemize}
+\noindent Each panel shared the environment with its pair, placed directly next to one another. Aside from the control group and indoor LEDs, light sources were secured approximately eight inches above the panels. During periods of time where the panels were not being exposed to their respective light sources, they were placed to face each other's paint surface, preventing accidental irradiation. Panels were exposed to their respective light sources for 30 hours, collecting color profile data and irradiance data for each panel every hour for the first ten hours, then every two hours. UVB irradiances were calculated by subtracting UVA irradiances from UVA+B irradiance. Cumulative UV dosages (J/cm\textsuperscript{2}) were calculated via numerical integration, following
+\begin{equation}\label{eq:dose}
+  \mathit{Dose}_n = \mathit{Dose}_{n-1} + (t_n - t_{n-1}) \cdot 3600 \cdot \frac{E_n}{1{,}000{,}000}\,,
+\end{equation}
+\noindent where \textit{t} is time in hours and $E_n$ is irradiance in $\mu$W/cm\textsuperscript{2}.
+
+\subsubsection{Outdoor Testing}
+
+Initial color profile data was gathered for both fully-painted outdoor panels (Panels 13 and 14) at the approximate center, and the edges of the measuring area (where the spectrophotometer contacts the panel) was marked with a Sharpie permanent marker to ensure subsequent measurements were of the same location. Both panels were placed on two triangular stands on a flat table so that test panels could lay horizontally and elevated to the height of the radiometer, allowing for accurate irradiance readings experienced by the panels. During periods of time where the panels were not being exposed to their respective light sources, they were placed to face each other's paint surface, preventing accidental irradiation. Panels were exposed to sunlight over two-hour periods during times immediately surrounding solar noon for a total of 12 hours, collecting color profile data and irradiance data for each panel after every two-hour period. UVB irradiances were calculated by subtracting UVA irradiances from UVA+B irradiances. Cumulative UV dosages (J/cm\textsuperscript{2}) were calculated via numerical integration, as seen in \eqref{eq:dose}, where \textit{t} is time in minutes and $E_n$ is irradiance in $\mu$W/cm\textsuperscript{2}.
+
+\subsection{Data Analysis}
+
+Data was recorded in Microsoft Excel, nonlinear regression parameters were calculated using Excel's Solver analysis tool, and statistical analysis was performed using Excel's native T.TEST function for two-tailed distribution probabilities.
+
+To prevent pseudoreplication when determining correlation between colorimetric deviations and independent variables, such as coating thickness and cumulative UV dose, data within groups (pairs of panels) was averaged. One exception to this was when comparing coating thicknesses to starting parameters (\textit{db*\textsubscript{0}}, \textit{da*\textsubscript{0}}, and \textit{dE*\textsubscript{0}}), as each panel before irradiation should have no correlation to its pair. This is because, despite the panels being painted on the same host truck, the left and right vehicle A-pillars are painted by separate FANUC paint robots. Another exception to this was when evaluating within-pair correlations.
+
+To model the relationship between colorimetric deviations and cumulative UV dose, appropriate nonlinear regressions were performed. Best-fit lines for the relationships between cumulative UV dose and both \textit{db*} and \textit{da*} were modeled using the exponential function,
+\begin{equation}\label{eq:exp_model}
+  y = \beta e^{-\gamma x} + \alpha\,,
+\end{equation}
+\noindent where \textit{y} is either \textit{db*} or \textit{da*}, \textit{x} is the cumulative UV dose, $\beta$ is the span, $\gamma$ is the rate, and $\alpha$ is the asymptote.
+
+Alternatively, the relationship between cumulative UV dose and \textit{dE*} was modeled using the rational function,
+\begin{equation}\label{eq:rational_model}
+  dE = \frac{\alpha_0 - \alpha_1 x}{1 + \beta_1 x + \beta_2 x^2}\,,
+\end{equation}
+\noindent where \textit{x} is the cumulative UV dose, $\alpha_0$ is the intercept, $\alpha_1$ is the initial rate, $\beta_1$ is the transition rate, and $\beta_2$ is the asymptotic scale factor. This model was chosen to accommodate \textit{db*} and \textit{da*} values crossing the x-axis.
+
+For both \eqref{eq:exp_model} and \eqref{eq:rational_model}, coefficients ($\alpha$, $\beta$, $\gamma$, $\alpha_0$, $\alpha_1$, $\beta_1$, and $\beta_2$) were determined by minimizing the sum of squared residuals between predicted and actual values (\textit{SSR}), calculated as
+\begin{equation}\label{eq:ssr}
+  \mathit{SSR} = \sum_{i=1}^{n} (\hat{y}_i - y_i)^2\,,
+\end{equation}
+\noindent where \textit{n} is the sample size, $\hat{y}_i$ and $y_i$ are predicted and measured values, respectively, of \textit{db*}, \textit{da*}, or \textit{dE*}.
+
+Total sum of squares (\textit{SST}) was calculated as
+% Note: In the original .docx, both SSR and SST were manually numbered (17); LaTeX numbers sequentially.
+\begin{equation}\label{eq:sst}
+  \mathit{SST} = \sum_{i=1}^{n} (\bar{y} - y_i)^2\,,
+\end{equation}
+\noindent where \textit{n} is the sample size, $\bar{y}$ is the mean of measured values, and $y_i$ is the measured values of \textit{db*}, \textit{da*}, or \textit{dE*}. Adjusted R\textsuperscript{2} values, accounting for the degrees of freedom for \textit{SSR} and \textit{SST}, for the best-fit lines were calculated as
+\begin{equation}\label{eq:adj_r2}
+  R^2 = 1 - \frac{\mathit{SSR} \cdot (n - 1)}{\mathit{SST} \cdot (n - p)}\,,
+\end{equation}
+\noindent where \textit{n} is the sample size and \textit{p} is the number of parameters, meaning \textit{p} would evaluate to three for \eqref{eq:exp_model} and four for \eqref{eq:rational_model}.
+
+% ==========================================================================
+% 3. RESULTS
+% ==========================================================================
+\section{Results}
+
+A notable revelation upon measuring the irradiance of each light source was that the UVB to UVA ratios for both UVB lighting and full-spectrum lighting were not as expected (see Appendix). The specialized UVB bulb was expected to have 10\% UVB, but actually had only 7\% UVB, closer to that of sunlight. Meanwhile, the full-spectrum lighting, expected to have 3\% UVB, actually produced an anomalous amount of UVB; the dual full-spectrum lights had 27\% UVB, while the single full-spectrum light had a whopping 35\% UVB. Despite this inversion in expected and actual UVB:UVA between the full-spectrum lighting and supposed UVB lighting, the naming group conventions were maintained for consistency.
+
+\subsection{Control Panels}
+
+Both control panels (Panels 1 and 2) showed negligible changes in all colorimetric deviations over the 30-hour window, shown in Figure~\ref{fig:control}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{fig08_control_deviations.pdf}
+  \caption{Control Panel Colorimetric Deviations Over 30-hours}
+  \label{fig:control}
+  \fignote{Small fluctuations in \textit{db*}, \textit{da*}, \textit{dL*}, and \textit{dE*} can be explained by the normal shifting of the BYK-mac i spectrophotometer from measured standards over time, as well as human imperfection in spectrophotometer placement between readings. All overall changes were negligible.}
+\end{figure}
+
+\subsection{Light-dark Deviations (\texorpdfstring{\textit{dL*}}{dL*})}
+
+All changes in \textit{dL*} were negligible, as shown in Figure~\ref{fig:dl_time}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{fig09_dl_over_time.pdf}
+  \caption{Negligible Changes in \textit{dL*} Over Time}
+  \label{fig:dl_time}
+  \fignote{Small fluctuations in \textit{dL*} can be explained by the normal shifting of the BYK-mac i spectrophotometer from measured standards over time, as well as human imperfection in spectrophotometer placement between readings. All overall changes were negligible.}
+\end{figure}
+
+\subsection{Yellow-blue Deviations (\texorpdfstring{\textit{db*}}{db*})}
+
+Aside from the control panel group, the greatest magnitude of change among all colorimetric deviations was in \textit{db*}, with an average decrease of 0.51 points. Panels exposed to LED lighting (Panels 3 and 4) exhibited the lowest magnitude of change, at 0.21 points on average, while the panels exposed to blacklights (Panels 11 and 12), exhibited the greatest magnitude of change, at 0.77 points on average, as seen in Figure~\ref{fig:db_time}. Notably, panels exposed to a single full-spectrum light (Panels 5 and 6) took considerably longer to reach the same magnitude of change in \textit{db*} as panels exposed to two full-spectrum lights (Panels 7 and 8).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{fig10_db_during_irradiation.pdf}
+  \caption{Decrease in \textit{db*} During Irradiation}
+  \label{fig:db_time}
+\end{figure}
+
+For groups with a measured irradiance, the changes in \textit{db*} could be represented as a function of cumulative UV dosage, shown in Figure~\ref{fig:db_dose}. By measuring the photobleaching effects as a function of a cumulative energy dosage (J/cm\textsuperscript{2}), the rates of change in \textit{db*} between panels exposed to a single full-spectrum light (Panels 5 and 6) and panels exposed to two full-spectrum lights (Panels 7 and 8) were normalized. Within all panel groups exposed to UV radiation, the greatest rate of change occurred within the first 20 J/cm\textsuperscript{2} of cumulative UV dosage. When truncated within this range of dosage and modeled using a linear decay formula, it was found that the initial rates of change in \textit{db*} ranged between $-0.014$ and $-0.036$ points per J/cm\textsuperscript{2}, with the average lowest values being the group with UVB lighting (Panels 9 and 10), followed by the group with UVA lighting (Panels 11 and 12), then the group with sunlight (Panels 13 and 14), and the greatest average values being the groups with full-spectrum lighting (Panels 5, 6, 7, and 8).
+
+\begin{figure*}[!tbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig11_db_vs_uv_dose.pdf}
+  \caption{Decrease in \textit{db*} as Cumulative UV Dose Increases}
+  \label{fig:db_dose}
+  \fignote{A truncated data set below 20 J/cm\textsuperscript{2} was modeled with linear decay functions, seen in the zoomed-in portion. Data for Panels 5 and 6 were not truncated because the maximum cumulative UV dose reached was less than 20 J/cm\textsuperscript{2}, so data for other panel groups were truncated to approximately match for better comparison.}
+\end{figure*}
+
+The non-linear relationship between cumulative UV dose and overall change in \textit{db*} ($\Delta$\textit{db*}) between all groups can be seen in Figure~\ref{fig:db_corr}A, where the span is 0.4808, the rate is 0.0144, and the asymptote is at $-0.7669$. The adjusted R\textsuperscript{2} value was calculated to be 0.7142, demonstrating the exponential decay model's good fit to averaged experimental data. Starting \textit{db*} (\textit{db*\textsubscript{0}}) showed a strong, positive correlation to base coat thickness (mm), while there was no such correlation found for clear coat thickness (mm), depicted in Figure~\ref{fig:db_corr}B. Overall change in \textit{db*} showed a very strong, negative, within-pair correlation to base coat thickness (mm), but only a weak, negative, within-pair correlation to clear coat thickness (mm), depicted in Figure~\ref{fig:db_corr}C. Overall change in \textit{db*} also showed a very strong, negative, within-pair correlation to starting \textit{db*}, as seen in Figure~\ref{fig:db_corr}D.
+
+\begin{figure*}[!tbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig12_db_correlations.pdf}
+  \caption{Relevant Correlations for \textit{db*} Metrics}
+  \label{fig:db_corr}
+  \fignote{12A describes the correlation between cumulative UV dose and overall change in \textit{db*} for all panel groups. 12B depicts the correlations between base coat/clear coat thicknesses and starting \textit{db*} for each panel with measured coating thicknesses. 12C depicts the within-pair correlations between base coat/clear coat thickness and overall change in \textit{db*} for non-control panel groups with measured coating thicknesses. 12D describes the within-pair correlation between starting \textit{db*} and overall change in \textit{db*} for non-control panel groups.}
+\end{figure*}
+
+\subsection{Red-green Deviations (\texorpdfstring{\textit{da*}}{da*})}
+
+Among panel groups exposed to a light source, the average increase in \textit{da*} was found to be 0.14 points. The greatest increase in average \textit{da*} value was experienced by the group exposed to blacklights (Panels 11 and 12), at 0.26 points, while the lowest increase in average \textit{da*} value was experienced by the group exposed to LED lights (Panels 3 and 4), at 0.05 points, shown in Figure~\ref{fig:da_time}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{fig13_da_during_irradiation.pdf}
+  \caption{Increase in \textit{da*} During Irradiation}
+  \label{fig:da_time}
+\end{figure}
+
+For groups with a measured irradiance, the changes in \textit{da*} could be represented as a function of cumulative UV dosage, shown in Figure~\ref{fig:da_dose}. Within all panel groups exposed to UV radiation, the greatest rate of change occurred within the first 20 J/cm\textsuperscript{2} of cumulative UV dosage. When truncated within this range of dosage and modeled using a linear growth formula, it was found that the initial rates of change in \textit{da*} ranged between 0.03 and 0.010 points per J/cm\textsuperscript{2}, with the lowest average values being the group with UVB lighting (Panels 9 and 10), followed by the group with sunlight (Panels 13 and 14), then the groups with full-spectrum lighting (Panels 5, 6, 7, and 8), and the greatest average values being the group with UVA lighting (Panels 11 and 12).
+
+\begin{figure*}[!tbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig14_da_vs_uv_dose.pdf}
+  \caption{Increase in \textit{da*} as Cumulative UV Dose Increases}
+  \label{fig:da_dose}
+  \fignote{A truncated data set below 20 J/cm\textsuperscript{2} was modeled with linear growth functions, seen in the zoomed-in portion. Data for Panels 5 and 6 were not truncated because the maximum cumulative UV dose reached was less than 20 J/cm\textsuperscript{2}, so data for other panel groups were truncated to approximately match for better comparison.}
+\end{figure*}
+
+The non-linear relationship between cumulative UV dose and overall change in \textit{da*} ($\Delta$\textit{da*}) between all groups can be seen in Figure~\ref{fig:da_corr}A, where the span is $-0.2192$, the rate is 0.0114, and the asymptote is at 0.2681. The adjusted R\textsuperscript{2} value was calculated to be 0.9985, demonstrating the negative exponential model's excellent fit to averaged experimental data. Starting \textit{da*} (\textit{da*\textsubscript{0}}) showed a medium, positive correlation to base coat thickness (mm), while there was no such correlation found for clear coat thickness (mm), depicted in Figure~\ref{fig:da_corr}B. Overall change in \textit{da*} showed a very strong, positive, within-pair correlation to base coat thickness (mm), and no such within-pair correlation to clear coat thickness (mm), depicted in Figure~\ref{fig:da_corr}C. Overall change in \textit{da*} also showed no within-pair correlation to starting \textit{da*}, as seen in Figure~\ref{fig:da_corr}D.
+
+% Note: In the original .docx, this figure heading was accidentally labeled "Figure 14" a second time;
+% automatic numbering correctly labels it Figure 15, matching 15A-15D in the text and note.
+\begin{figure*}[!tbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig15_da_correlations.pdf}
+  \caption{Relevant Correlations for \textit{da*} Metrics}
+  \label{fig:da_corr}
+  \fignote{15A describes the correlation between cumulative UV dose and overall change in \textit{da*} for all panel groups. 15B depicts the correlations between base coat/clear coat thicknesses and starting \textit{da*} for each panel with measured coating thicknesses. 15C depicts the within-pair correlations between base coat/clear coat thickness and overall change in \textit{da*} for non-control panel groups with measured coating thicknesses. 15D describes the within-pair correlation between starting \textit{da*} and overall change in \textit{da*} for non-control panel groups.}
+\end{figure*}
+
+\subsection{Total Deviations (\texorpdfstring{\textit{dE*}}{dE*})}
+
+On average, groups exposed to light sources witnessed an average decrease in \textit{dE*} by 0.38 points. The greatest decrease in \textit{dE*} was experienced by the group exposed to sunlight (Panels 13 and 14), at 0.50 points, while the lowest decrease in \textit{dE*} was experienced by the group exposed to LED lights (Panels 3 and 4), at 0.18 points, shown in Figure~\ref{fig:de_time}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{fig16_de_during_irradiation.pdf}
+  \caption{Decrease in \textit{dE*} During Irradiation}
+  \label{fig:de_time}
+\end{figure}
+
+For groups with a measured irradiance, the changes in \textit{dE*} could be represented as a function of cumulative UV dosage, shown in Figure~\ref{fig:de_dose}. Within all panel groups exposed to UV radiation, the greatest rate of change in \textit{dE*} occurred within the first 20 J/cm\textsuperscript{2} of cumulative UV dosage. When truncated within this range of dosage and modeled using a linear decay formula, it was found that the initial rates of change in \textit{dE*} ranged between $-0.012$ and $-0.031$ points per J/cm\textsuperscript{2}, with the lowest average values being the group with UVB lighting (Panels 9 and 10), followed by the group with UVA lighting (Panels 11 and 12), then the group with sunlight (Panels 13 and 14), then the group with a single full-spectrum lighting implement (Panels 5 and 6), and finally, with the greatest average values, the group with two full-spectrum lighting implements (Panels 7 and 8).
+
+\begin{figure*}[!tbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig17_de_vs_uv_dose.pdf}
+  \caption{Decrease in \textit{dE*} as Cumulative UV Dose Increases}
+  \label{fig:de_dose}
+  \fignote{A truncated data set below 20 J/cm\textsuperscript{2} was modeled with linear decay functions, seen in the zoomed-in portion. Data for Panels 5 and 6 were not truncated because the maximum cumulative UV dose reached was less than 20 J/cm\textsuperscript{2}, so data for other panel groups were truncated to approximately match for better comparison.}
+\end{figure*}
+
+The non-linear relationship between cumulative UV dose and overall change in \textit{dE*} ($\Delta$\textit{dE*}) between all groups can be seen in Figure~\ref{fig:de_corr}A, where the intercept is $-0.1871$, the initial rate is 0.0452, the transition rate is 0.0897, and the asymptotic scale factor is 0.00004. The adjusted R\textsuperscript{2} value was calculated to be 0.8444, demonstrating the model's good fit to averaged experimental data. Starting \textit{dE*} (\textit{dE*\textsubscript{0}}) showed a strong, positive correlation to base coat thickness (mm), while there was no such correlation found for clear coat thickness (mm), depicted in Figure~\ref{fig:de_corr}B. Overall change in \textit{dE*} showed a very strong, positive, within-pair correlation to base coat thickness (mm), and no such within-pair correlation to clear coat thickness (mm), depicted in Figure~\ref{fig:de_corr}B. Overall change in \textit{dE*} also a very strong, negative, within-pair correlation to starting \textit{dE*}, as seen in Figure~\ref{fig:de_corr}D.
+
+\begin{figure*}[!tbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig18_de_correlations.pdf}
+  \caption{Relevant Correlations for \textit{dE*} Metrics}
+  \label{fig:de_corr}
+  \fignote{18A describes the correlation between cumulative UV dose and overall change in \textit{dE*} for all panel groups. 18B depicts the correlations between base coat/clear coat thicknesses and starting \textit{dE*} for each panel with measured coating thicknesses. 18C depicts the within-pair correlations between base coat/clear coat thickness and overall change in \textit{dE*} for non-control panel groups with measured coating thicknesses. 18D describes the within-pair correlation between starting \textit{dE*} and overall change in \textit{dE*} for non-control panel groups.}
+\end{figure*}
+
+\subsection{Statistical Significance}
+
+Overall changes in colorimetric data for each pair of panels were compared to the overall changes in colorimetric data of the control panels to generate probabilities of random occurrence, shown in Table~\ref{tab:significance}. It was found that \textit{dL*} changes for all groups failed to reach a 5\% significance level, \textit{db*} changes for all groups reached a 2\% significance level, \textit{da*} changes for all but one group (Panels 3 and 4) reached a 2\% significance level, and \textit{dE*} changes for all but one group (Panels 11 and 12) reached a 5\% significance level.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Statistical Significance of Experimental Colorimetric Deviation Results}
+  \label{tab:significance}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{Panel Group} & $dL^{*\dagger}$ & $da^{*\dagger}$ & $db^{*\dagger}$ & $dE^{*\dagger}$ \\
+    \midrule
+    3--4   & \cellcolor{nonsig}.7697 & \cellcolor{nonsig}.1063 & .0020 & .0298 \\
+    5--6   & \cellcolor{nonsig}.3187 & .0051 & .0030 & .0308 \\
+    7--8   & \cellcolor{nonsig}.0577 & .0101 & .0055 & .0022 \\
+    9--10  & \cellcolor{nonsig}.3077 & .0058 & .0004 & .0009 \\
+    11--12 & \cellcolor{nonsig}.6017 & .0022 & .0154 & \cellcolor{nonsig}.1757 \\
+    13--14 & \cellcolor{nonsig}.4589 & .0057 & .0051 & .0006 \\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{3pt}
+  {\footnotesize\singlespacing $\dagger$ 2-tailed \textit{p}-distribution; shaded cells indicate $p > .05$ (not statistically significant).\par}
+\end{table}
+
+% ==========================================================================
+% 4. DISCUSSION
+% ==========================================================================
+\section{Discussion}
+
+Color profile consistency in the control panels combined with statistically significant colorimetric deviations in irradiated panels demonstrates that exposure to light can indeed alter the color profile of solvent-borne automotive coatings, namely, Oxford White. Specifically, UV radiation was shown to: decrease \textit{db*}, making the coating appear more blue and less yellow; increase \textit{da*}, making the coating appear more red and less green; have no effect on \textit{dL*}; decrease \textit{dE*}, bringing the coating closer to intended overall specification. Of these effects, \textit{db*} witnessed the greatest changes, with all panels that were initially out of the manufacturing specification lower tolerance finishing within tolerance.
+
+While the changes in color profile due to UV radiation for Oxford White happen to be positive effects, this may not always be the case. In base coat colors that have negative \textit{db*} values or positive \textit{da*} values regularly, these effects could contribute to an increase in \textit{dE*}, potentially driving the coatings out of specification after they have passed visual inspection or colorimetric analysis. Additionally, in cases where one or more colorimetric deviation parameters cross the threshold of zero, further irradiation could serve to increase \textit{dE*}, as was seen in Panel 11 and Panel 12. While this may not seem like an issue due to the wide tolerance of \textit{dE*} and the nature of near-zero values when passing the x-axis, longer studies on these effects should be conducted to determine if these increases in \textit{dE*} over greater levels of irradiation ever manage to outweigh the initial decreases in \textit{dE*} for Oxford White.
+
+An issue when comparing colorimetric deviations as a function of time is that each light source group provides a unique radiant exitance. This means that samples exposed to different light sources will experience different levels of energy within the same testing period, leaving results unstandardized and containing no context on efficiency. Determining the rate of color change over time for any one light source would serve little utility in estimating the rate of color change for other light sources without recorded irradiance of the sample. Representing colorimetric deviation as a function of a cumulative energy dose (J/cm\textsuperscript{2}) was found to be an appropriate method to compare panel groups exposed to varying radiances of light. This was evidenced by the normalization in rate of change between panels exposed to a single full-spectrum light (Panels 5 and 6) and panels exposed to two full-spectrum lights (Panels 7 and 8) when shown as a function of cumulative UV dose (J/cm\textsuperscript{2}).
+
+Rate of change in all relevant colorimetric deviations was found to be greatest within the first 20 J/cm\textsuperscript{2} of UV dosage. Change in \textit{db*} with respect to cumulative UV dose is non-linear and fits well to an exponential decay model, though the calculated asymptote at $-0.77$ for overall \textit{db*} change from this study would almost certainly prove inaccurate upon further irradiation. Similarly, change in \textit{da*} with respect to cumulative UV dose is non-linear and fits well to a negative exponential model, with an equally dubious asymptote at 0.27 for overall \textit{da*} change. First-order reaction kinetics would be expected under both of the proposed chromophore-altering mechanisms (either carbonyl-based or nitrone-based chromophores) for color change due to the presence of only a single reactant species, which aligns with the results for \textit{db*} and \textit{da*}. Once this is confirmed to be the case through studies reaching higher levels of irradiation, the maximum change in \textit{db*} and \textit{da*} for standard baking times could be determined and used as a guide to more accurately categorize coating compliance before weathering occurs. Additionally, similar studies could be performed on overbaked panels to determine what starting parameters lead to coatings that will not reach compliance within reasonable weathering time, reducing the number of vehicle-reruns due to overbaking and preventing the sale of vehicles with out-of-specification coatings.
+
+Unexpectedly, panels exposed to indoor LED lighting that had no measurable UV irradiance still experienced small, but statistically significant changes in color profile. Upon an additional literature search, it was discovered that some chromophores can indeed be denatured by visible light. Specifically, Saini \& Chattopadhyay (2015) describe nitrones forming oxaziridine when exposed to common room lights. This impact of visible light is a likely explanation for the discrepancy between initial rate of change in \textit{db*} per unit of cumulative dosage between the sample groups; the light sources specialized in producing light in the UV spectrum elicited lower rates of change at least partly because they produced less of the unmeasured visible light. While the full spectrum lighting, UVB lighting, and UVA lighting all exhibited different UVB to UVA ratios (see Appendix), it would be inappropriate to draw conclusions regarding the impact of this ratio on color profile due to the clear impact of visible light, which varied greatly between the light sources. However, on account of visible light's effect on color profile, determining whether or not UVB light has a disproportionate effect on color profile may serve little utility or be completely unnecessary. This is because there is little to no UVB light in the majority of lighting implements or natural sunlight in comparison to the quantity of visible light. To optimize further research, it would be useful to determine the exact spectrum of light that can photochemically alter the chromophores causing yellowing.
+
+One might take note of the earlier findings that a majority of the photobleaching effect occurs quickly upon irradiation due to the exponential nature of color changes and suggest the implementation of a post-bake UV conditioning zone. However, while this would make color profile data more accurate and lower the response time for deviations, it would ultimately be a mistake. UV light has a harmful effect on automotive coatings, so irradiation would be expected to lower the lifetime of the coating and should be avoided. Alternatively, once the exact spectrum of light that can illicit color change is determined, robust weathering studies using only visible light can be conducted. If the base coat's long-term performance is not affected by visible light, a high-powered, visible light bath could be considered as a possible solution to the current yellowing problem.
+
+All colorimetric deviations showed medium to strong, positive correlations between base coat thickness (mm) and their initial values, as expected. This aligns with the proposed mechanisms for chromophore formation, where the base coat serves as a source of amines and radical species. In the case of \textit{db*} and \textit{dE*}, initial colorimetric deviation value showed a strong, negative, within-pair correlation to overall change. Because \textit{db*} and \textit{dE*} experienced an overall decrease in value due to irradiation, this means that within the panel groups, greater starting values correlated to greater overall change. This trend further aligns with the proposed mechanism for color change, as higher initial colorimetric deviations indicate greater quantities of chromophores, meaning there are more opportunities for deconjugation reactions due to irradiation, leading to greater overall color changes. While this within-pair correlation between initial value and overall change was strangely absent for \textit{da*}, all colorimetric deviations showed very strong, within-pair correlations between base coat thickness (mm) and overall change, which logically follows, given the correlation between base coat thickness (mm) and initial colorimetric deviation value.
+
+Shockingly, unlike their base coat counterparts, the correlations between clear coat thickness (mm) and initial colorimetric deviation value, as well as within-pair correlations between clear coat thickness (mm) and overall colorimetric deviation change, were consistently weak or non-existent. If anything, it was assumed that these correlations for clear coat thickness (mm) would be stronger than those of base coat thickness (mm), as the thermal oxidation during baking should occur homogenously in the bulk of the clear coat (Krauklis \& Echtermeyer, 2018), meaning the quantity of chromophores that can be photochemically deconjugated to affect color profile should strongly depend on how much clear coat is present. Previous studies have recorded a correlation between clear coat thickness (mm) and yellowing/chromophore formation as well as bleaching/degradation (Campbell et al., 2017; Nikafshar et al., 2017). The lack of correlation in this instance could indicate that the related photolytic or photocyclic reaction is primarily a surface-localized phenomenon, at least initially. It may simply be the case that the UVAs designed to protect the base coat layer also protect chromophores within the clear coat layer, but cannot protect chromophores that have formed on or near the clear coat surface. Under greater levels of irradiation, where the chromophores within the clear coat are fully exhausted and the color change is completed, a correlation between clear coat thickness (mm) and both initial value and overall change in colorimetric deviation may appear. In order to explore this relationship, and to chemically characterize the product of the proposed photolysis and/or photocyclicization mechanisms, it would be useful to perform micro-Fourier Transform Infrared Spectroscopy (micro-FTIR) and X-ray Photoelectron Spectroscopy (XPS) analyses on multiple layers of clear coat samples with varying levels of irradiation, including samples for which further irradiation provides little to no further color change. These analytical techniques could also be implemented in the analysis of clear coat samples that have been cured using varying baking temperature regimes to further optimize oven baking profiles used in manufacturing, minimizing the initial yellowing for Oxford White vehicles.
+
+To address the lower evaluation of statistical significance in panel group 11--12's \textit{dE*} results despite the rapid changes evidenced, it is important to note that this probability was calculated based on the average overall magnitude of change in \textit{dE*}. Due to the nature of \textit{dE*} as an RSS value of other colorimetric deviations, \textit{dE*} is lowest when its components are closest to zero. This means that when one or more colorimetric deviations cross the x-axis and continue to change in the same direction, \textit{dE*} will begin to increase. Panel 11's \textit{db*} and Panel 12's \textit{da*} values crossed the x-axis during the testing period, causing \textit{dE*} to increase, counteracting its initial decrease and lowering its overall magnitude of change. This discrepancy highlight's \textit{dE*}'s unique susceptibility when analyzing statistical significance rather than indicating a true lack of significance.
+
+% ==========================================================================
+% 5. CONCLUSIONS AND RECOMMENDATIONS
+% ==========================================================================
+\section{Conclusions and Recommendations}
+
+In order to achieve and maintain precise color compliance, it is important to understand how UV radiation affects the color profile of coatings. The findings of this study demonstrate that exposure UV light significantly alters the color profile of Oxford White automotive coatings made under current manufacturing conditions. Specifically, UV radiation greatly decreases \textit{db*} (reducing yellowing) and slightly increases \textit{da*} (increasing redness), while having no effect on \textit{dL*}. Ultimately, this irradiation initially decreases the total color difference (\textit{dE*}), bringing the cured coating closer to its intended manufacturing specification. However, in some cases, continued irradiation began to increase \textit{dE*}. This photobleaching effect also has the potential to push other base coat colors, particularly those with natively negative \textit{db*} or positive \textit{da*} values, out of acceptable specification thresholds after passing initial inspections. For these reasons, studies reaching greater levels of irradiation should be conducted to monitor long-term \textit{dE*} behavior on all base coat varieties, with varying levels of overbaking during sample production to determine what starting colorimetric deviation parameters lead to unrecoverable vehicles. Once these long-term effects are better understood, more robust procedures for initial color data recording can be developed and vehicle reruns can be minimized.
+
+Another facet to understanding the effects of UV radiation on coating color profile is determining an effective way to compare results between light sources of varying radiant exitance. Evaluating colorimetric deviation as a function of cumulative energy dose (J/cm\textsuperscript{2}) proved to be an effective comparative metric. The photobleaching effect operates non-linearly, with the most rapid change in colorimetric deviations occurring within the first 20 J/cm\textsuperscript{2} of irradiation. The exponential decay behavior of \textit{db*} and the negative exponential behavior of \textit{da*} suggest first-order reaction kinetics driven by a chromophore-altering mechanism acting upon a single reactant species. Furthermore, base coat thickness (mm) correlation to initial value and overall change in colorimetric deviation support the notion that the base coat layer serves as a source of reactants. While clear coat thickness (mm) was expected to show similar correlations, the lack thereof indicates that the reaction may initially occur as a predominantly surface-localized phenomenon due to UVA protection. To definitively confirm the proposed mechanism and better understand these relationships, micro-Fourier Transform Infrared Spectroscopy (micro-FTIR) and X-ray Photoelectron Spectroscopy (XPS) analyses should be performed on multiple depths of clear coat samples subjected to varying baking temperatures and irradiation levels.
+
+Unexpectedly, visible light was also shown to cause a small, but statistically significant bleaching effect. Understanding this, future research should determine the exact wavelength spectrum required to photochemically alter chromophores. If weathering studies using exclusively visible light show a bleaching effect in clear coats with insignificant long-term damage to Oxford White base coat, a visible light bath could be considered as a solution to the current yellowing problem.
+
+% ==========================================================================
+% ACKNOWLEDGMENTS / AUTHOR NOTE
+% ==========================================================================
+\section*{Acknowledgments}
+
+This senior thesis is submitted as partial fulfillment of the graduation requirements of Kettering University needed to obtain a Bachelor of Science in Chemical Engineering. The conclusions and opinions expressed in this thesis are from myself and do not necessarily represent the position of Kettering University or anyone else affiliated with this culminating undergraduate experience. Although this thesis represents the compilation of my own efforts, I would like to acknowledge and extend my sincere gratitude to the following individuals for their valuable time and assistance, without whom the completion of this thesis would not have been possible: Dr. Montserrat Rabago-Smith, Faculty Thesis Advisor and Associate Professor of Chemistry at Kettering University, Michael McCulloch, Employer Thesis Advisor and Senior Technical Services at BASF, and my family, for providing me with the support I needed throughout my life.
+
+% ==========================================================================
+% REFERENCES
+% ==========================================================================
+\section*{References}
+
+\begin{apareferences}
+Adamsons, K. (2002). Chemical depth profiling of automotive coating systems using slab microtome sectioning with IR/UV-VIS spectroscopy and optical microscopy. \textit{Journal of Coatings Technology}, \textit{74}(1), 47--54. \url{https://doi.org/10.1007/bf02720139}.
+
+Bentley, J. (2001). Composition, manufacture and use of paint. In B. Caddy (Ed.), \textit{Forensic Examination of Glass and Paint} (pp.~123--141). CRC Press. \url{https://doi.org/10.1201/9780203483589}.
+
+BYK Instruments. \textit{Multi-angle color measurement} [White paper]. \url{https://www.byk-instruments.com/support/knowledge/white-papers/color/effect-finishes}.
+
+Campbell, D. H., Wade, C., Turley, K. M., \& Thanki, P. (2017). Thermal yellowing and photobleaching of automotive topcoats. \textit{Journal of Coatings Technology and Research}, \textit{15}(1), 131--139. \url{https://doi.org/10.1007/s11998-017-9957-y}.
+
+Chin, J. W. (2007). Durability of composites exposed to ultraviolet radiation. In V. Karbhari (Ed.), \textit{Durability of Composites for Civil Structural Applications} (pp.~80--97). Woodhead Publishing.
+
+Hiller, G. (2019). Color distances, metamerism and practical color equations. In \textit{Book Four of Color Management} (pp.~1--13). Datacolor, Inc.
+
+Hirakawa, T., \& Nosaka, Y. (2002). Properties of $\mathrm{O}_2^{\bullet-}$ and $\mathrm{OH}^{\bullet}$ formed in $\mathrm{TiO}_2$ aqueous suspensions by photocatalytic reaction and the influence of $\mathrm{H}_2\mathrm{O}_2$ and some ions. \textit{Langmuir}, \textit{18}(8), 3247--3254. \url{https://doi.org/10.1021/la015685a}.
+
+Hodgson, J. L., \& Coote, M. L. (2010). Clarifying the mechanism of the Denisov cycle: How do hindered amine light stabilizers protect polymer coatings from photo-oxidative degradation? \textit{Macromolecules}, \textit{43}(10), 4573--4583. \url{https://doi.org/10.1021/ma100453d}.
+
+Irusta, L., \& Fernandez-Berridi, M. J. (1999). Photooxidative behaviour of segmented aliphatic polyurethanes. \textit{Polymer Degradation and Stability}, \textit{63}(1), 113--119. \url{https://doi.org/10.1016/s0141-3910(98)00073-1}.
+
+Krauklis, A. E., \& Echtermeyer, A. T. (2018). Mechanism of yellowing: Carbonyl formation during hygrothermal aging in a common amine epoxy. \textit{Polymers}, \textit{10}(9), 1017. \url{https://doi.org/10.3390/polym10091017}.
+
+Liszewski, E. A., Lewis, S. W., Siegel, J. A., \& Goodpaster, J. V. (2010). Characterization of automotive paint clear coats by ultraviolet absorption microspectrophotometry with subsequent chemometric analysis. \textit{Applied Spectroscopy}, \textit{64}(10), 1122--1125. \url{https://doi.org/10.1366/000370210792973631}.
+
+Nikafshar, S., Zabihi, O., Ahmadi, M., Mirmohseni, A., Taseidifar, M., \& Naebe, M. (2017). The effects of UV light on the chemical and mechanical properties of a transparent epoxy-diamine system in the presence of an organic UV absorber. \textit{Materials}, \textit{10}(2), 1--18. \url{https://doi.org/10.3390/ma10020180}.
+
+% Note: Removed duplicated "https://doi.org/" prefix present in the original .docx URL.
+Posp\'{\i}\v{s}il, J., \& Ne\v{s}purek, S. (2000). Photostabilization of coatings. Mechanisms and performance. \textit{Progress in Polymer Science}, \textit{25}(9), 1261--1335. \url{https://doi.org/10.1016/S0079-6700(00)00029-0}.
+
+Robertson, A. R. (1977). The CIE 1976 color-difference formulae. \textit{Color Research \& Application}, \textit{2}(1), 7--11. \url{https://doi.org/10.1002/j.1520-6378.1977.tb00104.x}.
+
+Rosu, D., Rosu, L., \& Cascaval, C. N. (2009). IR-change and yellowing of polyurethane as a result of UV irradiation. \textit{Polymer Degradation and Stability}, \textit{94}(4), 591--596. \url{https://doi.org/10.1016/j.polymdegradstab.2009.01.013}.
+
+Saini, P., \& Chattopadhyay, A. (2015). A comprehensive spectroscopic investigation of $\alpha$-(2-naphthyl)-N-methylnitrone: A computational study on photochemical nitrone--oxaziridine conversion and thermal e--Z isomerization processes. \textit{RSC Advances}, \textit{5}(28), 22148--22159. \url{https://doi.org/10.1039/c4ra16375c}.
+
+Shrivastava, A. (2018). \textit{Environmental aspects of plastics} (S. Ebnesajjad, Ed.; pp.~207--232). William Andrew. \url{https://doi.org/10.1016/C2014-0-03688-X}.
+
+Singh, R. P., Tomer, N. S., \& Bhadraiah, S. V. (2001). Photo-oxidation studies on polyurethane coating: Effect of additives on yellowing of polyurethane. \textit{Polymer Degradation and Stability}, \textit{73}(3), 443--446. \url{https://doi.org/10.1016/s0141-3910(01)00127-6}.
+
+Smith, A. (2012). Reducing the cost of white opacity: Optimized use of titanium dioxide. \textit{JCT CoatingsTech}, \textit{9}, 52--53.
+
+Smith, C. A., Gerlock, J. L., \& Carter, R. O. (2001). Determination of ultraviolet light absorber longevity and distribution in automotive paint systems using ultraviolet micro-spectroscopy. \textit{Polymer Degradation and Stability}, \textit{72}(1), 89--97. \url{https://doi.org/10.1016/s0141-3910(00)00207-x}.
+
+Smith, L. M., Aitken, H. M., \& Coote, M. L. (2018). The fate of the peroxyl radical in autoxidation: How does polymer degradation really occur? \textit{Accounts of Chemical Research}, \textit{51}(9), 2006--2013. \url{https://doi.org/10.1021/acs.accounts.8b00250}.
+
+van der Ven, L. G. J., Leuverink, R., Henderiks, H., \& van Overbeek, R. (2003). Durability prediction of p-urethane clearcoats. \textit{Progress in Organic Coatings}, \textit{48}(2--4), 214--218. \url{https://doi.org/10.1016/s0300-9440(03)00106-1}.
+
+Wang, D. L., Watson, S. S., Sung, L.-P., Tseng, I.-H., Bouis, C. J., \& Fernando, R. (2010). Effect of TiO2 pigment type on the UV degradation of filled coatings. \textit{Journal of Coatings Technology and Research}, \textit{8}(1), 19--33. \url{https://doi.org/10.1007/s11998-009-9216-y}.
+
+Wypych, G. (2020). \textit{Handbook of UV degradation and stabilization} (3rd ed.). Elsevier Inc. \url{https://doi.org/10.1016/C2019-0-00344-5}.
+\end{apareferences}
+
+% ==========================================================================
+% APPENDIX
+% ==========================================================================
+\appendix
+\renewcommand{\thetable}{A\arabic{table}}
+\setcounter{table}{0}
+\section*{Appendix}
+
+\begin{table*}[!tbp]
+  \centering
+  \caption{Average UVB:UVA for Light Sources Used in Panel Groups}
+  \label{tab:uvb_uva_appendix}
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{12pt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Panel Group} & \textbf{Lighting Type} & \textbf{Advertised} & \textbf{Recorded} \\
+    \midrule
+    1 \& 2   & None               & --         & 0:0 \\
+    3 \& 4   & LED                & --         & 0:0 \\
+    5 \& 6   & Full Spectrum (x1) & 3:97 (3\%) & 28:79 (35\%) \\
+    7 \& 8   & Full Spectrum (x2) & 3:97 (3\%) & 76:277 (27\%) \\
+    9 \& 10  & UVB                & 1:9 (10\%) & 5:72 (7\%) \\
+    11 \& 12 & UVA                & 0:1 (0\%)  & 0: 3894 (0\%) \\
+    13 \& 14 & Sunlight           & --         & 27:548 (5\%) \\
+    \bottomrule
+  \end{tabular}
+  \fignote{Advertised UVB ratio, where applicable, was found from information provided on light source packaging and Amazon listing details. Recorded UVB ratio was calculated by comparing averaged, measured irradiances at the panel surface, where UVB irradiance itself was calculated by subtracting measured UVA irradiance from measured UVA+B irradiance.}
+\end{table*}
+
+\end{document}
